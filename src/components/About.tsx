@@ -1,10 +1,74 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, Briefcase } from "lucide-react";
+import { BrainCircuit, Briefcase, Code2, GraduationCap, Layers3, PenTool } from "lucide-react";
+import { FaJava } from "react-icons/fa";
+import {
+  TbBrandBootstrap,
+  TbBrandCss3,
+  TbBrandFirebase,
+  TbBrandGithub,
+  TbBrandHtml5,
+  TbBrandJavascript,
+  TbBrandMysql,
+  TbBrandNextjs,
+  TbBrandNodejs,
+  TbBrandPython,
+  TbBrandReact,
+  TbBrandSupabase,
+  TbBrandTailwind,
+  TbBrandWordpress,
+  TbBrandCpp,
+  TbChartBar,
+} from "react-icons/tb";
 import { resume } from "@/data/resume";
 
 export default function About() {
+  const skills = [
+    {
+      title: "Full Stack Developer",
+      subtitle: "Frontend to backend delivery",
+      icon: Code2,
+    },
+    {
+      title: "MERN Stack Developer",
+      subtitle: "MongoDB • Express • React • Node.js",
+      icon: Layers3,
+    },
+    {
+      title: "UI/UX Developer",
+      subtitle: "Intuitive interfaces and clean layouts",
+      icon: PenTool,
+    },
+    {
+      title: "System Design Fundamentals",
+      subtitle: "Scalable architecture and API planning",
+      icon: BrainCircuit,
+    },
+  ];
+
+  const technologies = [
+    { name: "HTML", icon: TbBrandHtml5 },
+    { name: "CSS", icon: TbBrandCss3 },
+    { name: "JavaScript", icon: TbBrandJavascript },
+    { name: "Java", icon: FaJava },
+    { name: "Python", icon: TbBrandPython },
+    { name: "C++", icon: TbBrandCpp },
+    { name: "Chart.js", icon: TbChartBar },
+    { name: "MySQL", icon: TbBrandMysql },
+    { name: "Node.js", icon: TbBrandNodejs },
+    { name: "React.js", icon: TbBrandReact },
+    { name: "GitHub", icon: TbBrandGithub },
+    { name: "Supabase", icon: TbBrandSupabase },
+    { name: "Tailwind CSS", icon: TbBrandTailwind },
+    { name: "Bootstrap", icon: TbBrandBootstrap },
+    { name: "Firebase", icon: TbBrandFirebase },
+    { name: "Next.js", icon: TbBrandNextjs },
+    { name: "WordPress", icon: TbBrandWordpress },
+  ];
+
+  const marqueeTechnologies = [...technologies, ...technologies];
+
   return (
     <section id="about" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -21,6 +85,82 @@ export default function About() {
           <p className="text-lg text-subtext max-w-3xl leading-relaxed">
             {resume.about}
           </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          id="skills"
+          className="mb-16 scroll-mt-28 md:scroll-mt-32"
+        >
+          <h3 className="mb-6 text-3xl font-bold">Skills</h3>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {skills.map((skill) => {
+              const Icon = skill.icon;
+
+              return (
+                <div
+                  key={skill.title}
+                  className="flex items-center gap-4 rounded-2xl border border-white/10 bg-secondary/20 p-5 transition-colors hover:border-white/15 hover:bg-secondary/30"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
+                    <Icon size={24} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-base font-semibold text-white leading-tight">
+                      {skill.title}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-subtext">
+                      {skill.subtitle}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.22 }}
+          className="mb-16"
+        >
+          <div className="mb-6">
+            <h3 className="text-2xl font-semibold text-white">Technologies</h3>
+            <p className="mt-2 max-w-3xl text-sm text-subtext">
+              A quick view of the tools and platforms I use across frontend, backend, and project delivery.
+            </p>
+          </div>
+
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-secondary/15 py-5">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10" />
+
+            <div className="skills-marquee-track flex w-max gap-3 px-4">
+              {marqueeTechnologies.map((tech, index) => {
+                const Icon = tech.icon;
+
+                return (
+                  <div
+                    key={`${tech.name}-${index}`}
+                    className="flex min-w-[150px] items-center gap-3 rounded-2xl border border-white/10 bg-black/40 px-4 py-3 text-white shadow-[0_6px_24px_rgba(0,0,0,0.2)]"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
+                      <Icon size={20} />
+                    </span>
+                    <span className="text-sm font-medium leading-tight text-white/90">
+                      {tech.name}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </motion.div>
 
         <div className="space-y-16">

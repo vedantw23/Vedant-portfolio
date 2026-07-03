@@ -44,37 +44,43 @@ export default function TechStack() {
                   transition={{ duration: 0.25 }}
                   className="group relative flex w-[82vw] max-w-[320px] sm:w-[320px] md:w-[380px] flex-shrink-0 overflow-hidden rounded-[1.75rem] border border-white/10 bg-secondary/30 shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-[1]" />
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                    style={{ backgroundImage: `url(${project.image})` }}
-                    aria-hidden="true"
-                  />
-
-                  <div className="relative z-10 flex h-full w-full flex-col justify-between p-4 sm:p-5 md:p-6 min-h-[340px] sm:min-h-[400px]">
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-white/70 backdrop-blur-md">
-                        Project {number}
+                  <div className="relative flex h-full w-full flex-col min-h-[340px] sm:min-h-[400px]">
+                    <div className="relative h-[170px] sm:h-[190px] md:h-[205px] overflow-hidden">
+                      <div
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                        style={{ backgroundImage: `url(${project.image})` }}
+                        aria-hidden="true"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/55" />
+                      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-5">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-3 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-white/80 backdrop-blur-md">
+                          Project {number}
+                        </div>
+                        <ArrowUpRight size={16} className="sm:size-[18px] text-accent" />
                       </div>
-                      <ArrowUpRight size={16} className="sm:size-[18px] text-accent" />
-                    </div>
-
-                    <div className="mt-auto space-y-4">
-                      <div className="space-y-2">
-                        <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-accent/80">Behance</p>
-                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold leading-tight text-white">
+                      <div className="absolute inset-x-4 bottom-4 space-y-3">
+                        <p className="inline-flex w-max items-center rounded-full border border-accent/20 bg-black/70 px-3 py-1 text-[9px] sm:text-[10px] uppercase tracking-[0.35em] text-accent/90 backdrop-blur-md">
+                          Live Site
+                        </p>
+                        <h3 className="max-w-[13ch] text-xl sm:text-2xl md:text-[2rem] font-bold leading-[1.05] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
                           {project.title}
                         </h3>
                       </div>
+                    </div>
+
+                    <div className="relative z-10 flex flex-1 flex-col justify-between gap-4 border-t border-white/10 bg-black/88 p-4 sm:p-5 md:p-6">
+                      <p className="text-xs sm:text-sm text-white/78 leading-relaxed">
+                        {project.summary}
+                      </p>
 
                       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/35 px-3 py-2 text-[11px] sm:text-xs text-subtext backdrop-blur-md">
-                          <Heart size={12} className="text-accent sm:size-[13px]" />
-                          {project.appreciations} appreciations
-                        </span>
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/35 px-3 py-2 text-[11px] sm:text-xs text-subtext backdrop-blur-md">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[11px] sm:text-xs text-white/78 backdrop-blur-md">
                           <Eye size={12} className="text-accent sm:size-[13px]" />
-                          {project.views} views
+                          Visit live page
+                        </span>
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[11px] sm:text-xs text-white/78 backdrop-blur-md">
+                          <Heart size={12} className="text-accent sm:size-[13px]" />
+                          {project.stack}
                         </span>
                       </div>
                     </div>

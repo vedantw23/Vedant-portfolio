@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import { resume } from "@/data/resume";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: `${resume.fullName} | ${resume.title}`,
   description: resume.summary,
   keywords: [
-    "Amogh Anil Waghunde",
-    "Graphic Designer",
-    "UI UX Designer",
+    "Vedant Anil Waghunde",
+    "Full Stack Developer",
+    "Web Developer",
+    "Software Engineer",
     "Portfolio",
     "Pune",
-    "Behance",
-    "Figma",
+    "GitHub",
+    "LeetCode",
   ],
   openGraph: {
     title: `${resume.fullName} | ${resume.title}`,
@@ -40,11 +35,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent selection:text-background"

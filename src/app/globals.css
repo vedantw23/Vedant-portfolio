@@ -11,7 +11,7 @@
   --color-secondary: #111111;
   --color-accent: #FFD400;
   --color-subtext: #999999;
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -82,5 +82,14 @@ html {
 }
 
 .projects-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.skills-marquee-track {
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.skills-marquee-track:hover {
   animation-play-state: paused;
 }
